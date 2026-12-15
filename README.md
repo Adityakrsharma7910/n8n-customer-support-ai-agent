@@ -1,27 +1,24 @@
 # 🤖 Customer Support AI Agent | n8n
 
-An AI-powered customer support automation workflow built using **n8n, Groq LLM, and HTTP Request Tools**. This AI Agent understands customer queries and retrieves relevant information about orders, products, and customer accounts using API integrations.
+An AI-powered customer support automation workflow built using **n8n, Groq LLM, and HTTP Request Tools**.
 
----
+This project uses an AI Agent to understand customer queries and retrieve relevant information about orders, products, and customer accounts through API integrations.
 
 ## 📸 Workflow Preview
 
-![Customer Support AI Agent Workflow](screenshots/workflow-overview.png)
+![Customer Support AI Agent - n8n Workflow](workflow-overview.webp)
 
-This workflow uses an AI Agent connected to a Groq Chat Model and three HTTP tools to handle different customer support requests.
-
----
+*Complete n8n workflow showing the Chat Trigger, AI Agent, Groq Chat Model, and three customer support tools.*
 
 ## 🚀 Features
 
-- **AI-Powered Customer Support:** Understands and responds to customer queries.
+- **AI-Powered Customer Support:** Understands and processes customer queries.
 - **Order Status Tracking:** Retrieves order information using an Order ID.
-- **Customer Information:** Fetches customer account and subscription details.
-- **Product Information:** Retrieves product features, pricing, and specifications.
-- **Intelligent Tool Selection:** AI Agent selects the appropriate API tool based on the customer's query.
-- **Automated Responses:** Provides helpful and professional responses to customers.
-
----
+- **Customer Information:** Fetches customer account information.
+- **Product Information:** Retrieves product details.
+- **Intelligent Tool Selection:** Selects the appropriate tool according to the customer's query.
+- **Automated Responses:** Generates helpful and professional responses.
+- **API Integration:** Connects external APIs through HTTP Request Tools.
 
 ## ⚙️ Workflow Architecture
 
@@ -29,38 +26,27 @@ The workflow consists of six nodes:
 
 | Node | Description |
 |---|---|
-| TriggerChat | Receives customer messages through the chat trigger. |
-| FeedbackAgent | Processes queries and decides which tool to use. |
-| Groq Chat Model | Provides the language model for the AI Agent. |
-| ToolGetOrderStatus | Retrieves order status using Order ID. |
-| ToolGetCustomerInfo | Retrieves customer account information. |
-| ToolGetProductInfo | Retrieves product details and specifications. |
+| `TriggerChat` | Receives customer messages through the chat interface. |
+| `FeedbackAgent` | Processes queries and selects the appropriate tool. |
+| `Groq Chat Model` | Provides the language model for the AI Agent. |
+| `ToolGetProductInfo` | Retrieves product information. |
+| `ToolGetCustomerInfo` | Retrieves customer information. |
+| `ToolGetOrderStatus` | Retrieves order status. |
 
 ### Workflow Diagram
 
-```text
-            Customer
-                |
-                v
-           TriggerChat
-                |
-                v
-          FeedbackAgent
-                |
-       +--------+--------+
-       |        |        |
-       v        v        v
-    Order    Customer  Product
-    Status   Information Information
-      API       API       API
-       |        |        |
-       +--------+--------+
-                |
-                v
-        AI Customer Response
+```mermaid
+flowchart TD
+    A[Customer] --> B[TriggerChat]
+    B --> C[FeedbackAgent]
+    D[Groq Chat Model] -.-> C
+    C --> E[ToolGetProductInfo]
+    C --> F[ToolGetCustomerInfo]
+    C --> G[ToolGetOrderStatus]
+    E --> H[Customer Response]
+    F --> H
+    G --> H
 ```
-
----
 
 ## 🛠️ Technologies Used
 
@@ -71,32 +57,28 @@ The workflow consists of six nodes:
 - **HTTP Request Tools** – API Integration
 - **REST APIs** – Data Retrieval
 
----
-
 ## 🔄 How It Works
 
 1. A customer sends a message through the chat interface.
-2. The TriggerChat node receives the message.
-3. The FeedbackAgent analyzes the customer's request.
+2. The `TriggerChat` node receives the message.
+3. The `FeedbackAgent` analyzes the customer's request.
 4. The AI Agent selects the appropriate tool.
-5. The selected HTTP tool retrieves the required information from the API.
-6. The AI Agent generates a helpful response for the customer.
+5. The selected HTTP Request Tool retrieves the required information from its API.
+6. The AI Agent uses the retrieved information to generate a response.
 
-### Supported Customer Queries
+### Example Customer Queries
 
 **Order Status**
 - "Can you check my order status?"
 - "Where is my order?"
 
-**Customer Account**
-- "Can you check my subscription details?"
-- "I want to know my account information."
+**Customer Information**
+- "Can you check my account information?"
+- "I want to know my customer details."
 
 **Product Information**
 - "Tell me about this product."
-- "What are the product features and pricing?"
-
----
+- "What are the product details?"
 
 ## 📂 Repository Structure
 
@@ -104,59 +86,52 @@ The workflow consists of six nodes:
 n8n-customer-support-ai-agent/
 │
 ├── README.md
-│
-├── customer-support-ai-agent-n8n-sanitized.json
-│
-└── screenshots/
-    └── workflow-overview.png
+├── customer-support-ai-agent-n8n.json
+└── workflow-overview.webp
 ```
-
----
 
 ## 📥 Setup & Installation
 
-Follow these steps to run the workflow in your n8n instance:
+### 1. Download the Workflow
 
-**Step 1: Download the Workflow**
+Download `customer-support-ai-agent-n8n.json` from this repository.
 
-Download the JSON workflow file from this repository.
+### 2. Import into n8n
 
-**Step 2: Import into n8n**
+1. Open your n8n instance.
+2. Select the workflow import option.
+3. Choose **Import from File**.
+4. Upload the downloaded JSON file.
 
-- Open your n8n instance.
-- Select Import from File.
-- Upload the downloaded JSON file.
+### 3. Configure Groq Credentials
 
-**Step 3: Configure Groq Credentials**
+1. Open the **Groq Chat Model** node.
+2. Add your own Groq API credentials inside n8n.
+3. Configure the chat model.
 
-- Open the Groq Chat Model node.
-- Add your own Groq API credentials.
-- Select the configured chat model.
+### 4. Configure API Tools
 
-**Step 4: Configure API Credentials**
+1. Open the three HTTP Request Tool nodes.
+2. Configure the required authentication credentials.
+3. Review the API endpoint URLs and request parameters.
+4. Make sure the API endpoints are accessible.
 
-- Open the three HTTP Request Tool nodes.
-- Configure the required authentication credentials.
-- Review the API endpoint URLs and request parameters.
+### 5. Test the Workflow
 
-**Step 5: Configure and Test**
-
-- Replace the assessment ID placeholder if required by your course API.
-- Test each API tool individually.
-- Open the chat interface and test the complete workflow.
-
----
+1. Replace required placeholder values, such as `YOUR_ASSESSMENT_ID`, with valid values if required by the API.
+2. Test each API tool individually.
+3. Open the chat interface.
+4. Send sample customer queries.
+5. Verify that the AI Agent selects the correct tools and generates appropriate responses.
 
 ## 🔐 Security & Privacy
 
-- No personal API keys or passwords should be uploaded.
+- Never upload API keys, passwords, or authentication tokens to GitHub.
 - Configure credentials securely inside n8n.
-- Do not expose authentication tokens or private webhook URLs.
+- Avoid exposing private webhook URLs or session information.
 - Use dummy customer and order information for testing.
-- The assessment ID has been replaced with a placeholder in the shared workflow JSON.
-- Review all credentials and endpoint configurations before public sharing.
-
----
+- Replace placeholder values with your own valid configuration where required.
+- Review API endpoints and authentication settings before executing the workflow.
 
 ## 🎯 Learning Outcomes
 
@@ -165,38 +140,30 @@ Through this project, I explored:
 - Building AI Agent workflows using n8n.
 - Integrating Groq LLM with an AI Agent.
 - Connecting multiple API tools to an AI Agent.
-- Understanding HTTP Request Tool integration.
+- Working with HTTP Request Tool integrations.
 - Automating customer support operations.
 - Processing customer queries using AI.
-
----
+- Designing multi-tool AI automation workflows.
 
 ## 🔮 Future Improvements
 
 - Add conversation memory.
 - Integrate a database for customer information.
-- Add better error handling and API response validation.
+- Improve error handling and API response validation.
 - Implement human-agent escalation.
 - Add more customer support tools.
 - Improve response accuracy and monitoring.
-
----
 
 ## 👨‍💻 Author
 
 **Aditya Kumar Sharma**
 
-GitHub: [@Adityakrsharma7910](https://github.com/Adityakrsharma7910)
-
-Explore my other projects and technical work:
-
-**[Visit My GitHub Profile](https://github.com/Adityakrsharma7910)**
-
----
+- GitHub: [@Adityakrsharma7910](https://github.com/Adityakrsharma7910)
+- Projects: [Explore My GitHub Repositories](https://github.com/Adityakrsharma7910?tab=repositories)
 
 ## 📌 Disclaimer
 
-This project is developed for learning and portfolio purposes. The API endpoints included in the workflow are associated with an n8n learning environment and may require valid course access.
+This project is developed for learning and portfolio purposes. The API endpoints used in this workflow are associated with a learning environment and may require valid course access or assessment credentials.
 
 This project is not affiliated with or officially endorsed by n8n or Groq.
 
