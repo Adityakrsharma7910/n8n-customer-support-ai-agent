@@ -6,7 +6,8 @@ This project uses an AI Agent to understand customer queries and retrieve releva
 
 ## 📸 Workflow Preview
 
-![Customer Support AI Agent - n8n Workflow](workflow-overview.webp)
+![Customer Support AI Agent Workflow](feedback-agent-github-preview.png)
+
 
 *Complete n8n workflow showing the Chat Trigger, AI Agent, Groq Chat Model, and three customer support tools.*
 
